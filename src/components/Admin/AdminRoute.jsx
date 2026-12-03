@@ -1,0 +1,9 @@
+// src/components/AdminRoute.jsx
+import { Navigate, Outlet } from "react-router";
+import useAuth from "../../hooks/useAuth";
+
+export default function AdminRoute() {
+    const { user } = useAuth();
+    if (!user || user.role !== "admin") return <Navigate to="/" replace />;
+    return <Outlet />;
+}
