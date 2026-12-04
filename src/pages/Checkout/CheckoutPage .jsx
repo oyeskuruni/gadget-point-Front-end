@@ -119,10 +119,10 @@ export default function CheckoutPage() {
 
             const { orderNumber } = res.data.data;
             queryClient.invalidateQueries({ queryKey: ["cart"] });
-            queryClient.invalidateQueries({ queryKey: ["wishlist"] });
             queryClient.invalidateQueries({ queryKey: ["products"] });
             queryClient.invalidateQueries({ queryKey: ["product"] });
             queryClient.invalidateQueries({ queryKey: ["orders"] });
+            queryClient.invalidateQueries({ queryKey: ["wishlist"] });
 
             navigate(`/order-success/${orderNumber}`, { replace: true });
 

@@ -1,6 +1,7 @@
 // src/components/Products/ProductList.jsx
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { X } from "lucide-react";
 import { useProducts, useBrands } from "../../hooks/useProducts";
 import ProductCard from "./ProductCard";
 import { CATEGORY_FILTERS, CATEGORY_TABS } from "../../pages/productsPage/ProductFilter/categoryFilters";
@@ -21,7 +22,7 @@ export default function ProductList() {
     const category = searchParams.get("category") || "all";
     const sort = searchParams.get("sort") || "newest";
     const page = Number(searchParams.get("page") || 1);
-    const urlSearch = searchParams.get("search") || "";
+    const urlSearch = searchParams.get("search") || ""; // header er search bar eikhane ashe
     const specFilters = CATEGORY_FILTERS[category] || [];
 
     const getList = (key) => searchParams.get(key)?.split(",").filter(Boolean) || [];
@@ -46,26 +47,15 @@ export default function ProductList() {
         setParam(key, updated.join(","));
     };
 
+    // filter clear korle search ta thake, search alada chip theke clear hobe
     const clearFilters = () => {
         const next = new URLSearchParams();
         if (category !== "all") next.set("category", category);
+        if (urlSearch) next.set("search", urlSearch);
         setSearchParams(next);
     };
 
-    // ---------- Search (debounce) ----------
-    const [searchInput, setSearchInput] = useState(urlSearch);
-
-    useEffect(() => {
-        const t = setTimeout(() => {
-            if (searchInput !== urlSearch) setParam("search", searchInput.trim());
-        }, 400);
-        return () => clearTimeout(t);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchInput]);
-
-    useEffect(() => {
-        setSearchInput(urlSearch); // back button / clear korle input sync thakbe
-    }, [urlSearch]);
+    const clearSearch = () => setParam("search", "");
 
     // ---------- Price (Apply button diye) ----------
     const [price, setPrice] = useState({
@@ -171,15 +161,6 @@ export default function ProductList() {
                 {category === "all" ? "Our Products" : category}
             </h1>
 
-            {/* Search */}
-            <input
-                type="search"
-                placeholder="Search products..."
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                className="mb-5 w-full rounded-lg border p-3"
-            />
-
             {/* Category tabs */}
             <div className="mb-8 flex flex-wrap gap-2">
                 {CATEGORY_TABS.map((item) => (
@@ -219,7 +200,25 @@ export default function ProductList() {
 
                 <main className="min-w-0 flex-1">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-gray-500">{total} items found</p>
+                        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                            <span>
+                                {total} {total === 1 ? "item" : "items"} found
+                            </span>
+
+                            {urlSearch && (
+                                <span className="inline-flex items-center gap-1 rounded-full border border-orange-600 bg-orange-50 py-0.5 pl-3 pr-1.5 text-orange-600">
+                                    “{urlSearch}”
+                                    <button
+                                        type="button"
+                                        onClick={clearSearch}
+                                        aria-label="Clear search"
+                                        className="rounded-full p-0.5 transition hover:bg-orange-600 hover:text-white"
+                                    >
+                                        <X size={14} />
+                                    </button>
+                                </span>
+                            )}
+                        </div>
 
                         <div className="flex items-center gap-2">
                             <button
@@ -249,12 +248,19 @@ export default function ProductList() {
                         <p className="py-20 text-center text-red-600">{error.message}</p>
                     ) : products.length === 0 ? (
                         <div className="py-16 text-center text-gray-500">
-                            <p>No products found.</p>
-                            {activeCount > 0 && (
-                                <button onClick={clearFilters} className="mt-2 text-orange-600 hover:underline">
-                                    Clear filters
-                                </button>
-                            )}
+                            <p>{urlSearch ? `No products found for “${urlSearch}”.` : "No products found."}</p>
+                            <div className="mt-2 flex justify-center gap-4">
+                                {urlSearch && (
+                                    <button onClick={clearSearch} className="text-orange-600 hover:underline">
+                                        Clear search
+                                    </button>
+                                )}
+                                {activeCount > 0 && (
+                                    <button onClick={clearFilters} className="text-orange-600 hover:underline">
+                                        Clear filters
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     ) : (
                         <div
