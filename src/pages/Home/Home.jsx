@@ -1,23 +1,19 @@
-import AllProductsSection from "../../components/AllProductsSection/AllProductsSection";
+// src/pages/Home/Home.jsx
+import HeroSlider from "../../components/Home/HeroSlider";
+import TrustStrip from "../../components/Home/TrustStrip";
+import CategoriesSection from "../../components/Home/CategoriesSection";
+import HomeSections from "../../components/Home/HomeSections";
+import AllProductsSection from './../../components/AllProductsSection/AllProductsSection';
 
 
-import ShopByCategory from "../../components/ShopByCategory/ShopByCategory";
-
-
-const Home = () => {
+export default function Home() {
     return (
-        <div className="w-full bg-gradient-to-b from-slate-50 to-white">
-            <div className="">
-
-            </div>
-            <div className="">
-                <ShopByCategory />
-                <AllProductsSection />
-            </div>
-        </div>
+        <>
+            <HeroSlider />
+            <TrustStrip />
+            <CategoriesSection />
+            <HomeSections />
+            <AllProductsSection />
+        </>
     );
-};
-
-export default Home;
-
-
+}

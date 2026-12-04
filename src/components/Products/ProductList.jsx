@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { X } from "lucide-react";
 import { useProducts, useBrands } from "../../hooks/useProducts";
 import ProductCard from "./ProductCard";
-import { CATEGORY_FILTERS, CATEGORY_TABS } from "../../pages/productsPage/ProductFilter/categoryFilters";
+import { CATEGORY_FILTERS, CATEGORY_TABS, CATEGORY_ICONS } from "../../pages/productsPage/ProductFilter/categoryFilters";
 
 const LIMIT = 12;
 
@@ -95,11 +95,17 @@ export default function ProductList() {
 
     // ---------- Filter sidebar ----------
     const filterPanel = (
-        <div className="space-y-1">
-            <div className="flex items-center justify-between pb-2">
-                <h2 className="text-base font-semibold text-gray-900">Filters</h2>
+        <div className="border border-gray-200 bg-white p-4">
+            <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+                <h2 className="text-base font-semibold text-gray-900">
+                    Filters
+                </h2>
+
                 {activeCount > 0 && (
-                    <button onClick={clearFilters} className="text-sm text-orange-600 hover:underline">
+                    <button
+                        onClick={clearFilters}
+                        className="text-sm font-medium text-orange-600 hover:underline"
+                    >
                         Clear all
                     </button>
                 )}
@@ -114,7 +120,7 @@ export default function ProductList() {
                         placeholder="Min"
                         value={price.min}
                         onChange={(e) => setPrice({ ...price, min: e.target.value })}
-                        className="w-full rounded-md border border-gray-300 px-2 py-1.5 text-sm"
+                        className="w-full border border-gray-300 px-2 py-2 text-sm outline-none focus:border-orange-500"
                     />
                     <span className="text-gray-400">-</span>
                     <input
@@ -123,12 +129,12 @@ export default function ProductList() {
                         placeholder="Max"
                         value={price.max}
                         onChange={(e) => setPrice({ ...price, max: e.target.value })}
-                        className="w-full rounded-md border border-gray-300 px-2 py-1.5 text-sm"
+                        className="w-full border border-gray-300 px-2 py-2 text-sm outline-none focus:border-orange-500"
                     />
                 </div>
                 <button
                     onClick={applyPrice}
-                    className="mt-2 w-full rounded-md bg-orange-600 py-1.5 text-sm text-white hover:bg-orange-700"
+                    className="mt-2 w-full bg-orange-600 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-700"
                 >
                     Apply
                 </button>
@@ -156,25 +162,43 @@ export default function ProductList() {
     );
 
     return (
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-8">
-            <h1 className="mb-5 text-2xl font-bold capitalize text-gray-900">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:py-8">
+            <h1 className="mb-5 border-b border-gray-200 pb-3 text-xl font-bold capitalize text-gray-900 sm:text-2xl">
                 {category === "all" ? "Our Products" : category}
             </h1>
 
             {/* Category tabs */}
-            <div className="mb-8 flex flex-wrap gap-2">
-                {CATEGORY_TABS.map((item) => (
-                    <button
-                        key={item.id}
-                        onClick={() => changeCategory(item.id)}
-                        className={`rounded-full border px-4 py-2 text-sm ${category === item.id
-                            ? "border-orange-600 bg-orange-600 text-white"
-                            : "bg-white text-gray-700 hover:border-orange-400"
-                            }`}
-                    >
-                        {item.label}
-                    </button>
-                ))}
+            <div className="mb-8 grid grid-cols-3 overflow-hidden border border-gray-200 bg-white sm:grid-cols-6">
+                {CATEGORY_TABS.map((item) => {
+                    const isActive = category === item.id;
+                    const Icon = CATEGORY_ICONS[item.id] || CATEGORY_ICONS.all;
+
+                    return (
+                        <button
+                            key={item.id}
+                            onClick={() => changeCategory(item.id)}
+                            className={`group relative flex min-h-24 flex-col items-center justify-center gap-2 border-b border-r border-gray-100 px-2 py-3 text-center transition-all duration-200 ${isActive
+                                ? "bg-orange-50/60 font-semibold text-orange-600"
+                                : "bg-white font-medium text-gray-600 hover:bg-gray-50 hover:text-orange-600"
+                                }`}
+                        >
+                            <Icon
+                                size={24}
+                                strokeWidth={1.7}
+                                className="transition-transform duration-200 group-hover:scale-110"
+                            />
+
+                            <span className="text-xs sm:text-sm">
+                                {item.label}
+                            </span>
+
+                            <span
+                                className={`absolute bottom-0 left-0 h-[3px] w-full bg-orange-500 transition-transform duration-300 ${isActive ? "scale-x-100" : "scale-x-0"
+                                    }`}
+                            />
+                        </button>
+                    );
+                })}
             </div>
 
             <div className="flex gap-8">
@@ -184,35 +208,41 @@ export default function ProductList() {
                 {/* Mobile drawer */}
                 {showFilters && (
                     <div className="fixed inset-0 z-50 lg:hidden">
-                        <div className="absolute inset-0 bg-black/40" onClick={() => setShowFilters(false)} />
-                        <div className="absolute right-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto bg-white p-5">
+                        <div
+                            className="absolute inset-0 bg-black/40"
+                            onClick={() => setShowFilters(false)}
+                        />
+
+                        <div className="absolute right-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto border-l border-gray-200 bg-white p-5">
                             <button
                                 onClick={() => setShowFilters(false)}
-                                className="mb-3 text-sm text-gray-500"
+                                className="mb-4 border border-gray-200 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50"
                                 aria-label="Close filters"
                             >
                                 ✕ Close
                             </button>
+
                             {filterPanel}
                         </div>
                     </div>
                 )}
 
                 <main className="min-w-0 flex-1">
-                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4">
                         <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
                             <span>
                                 {total} {total === 1 ? "item" : "items"} found
                             </span>
 
                             {urlSearch && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-orange-600 bg-orange-50 py-0.5 pl-3 pr-1.5 text-orange-600">
+                                <span className="inline-flex items-center gap-2 border border-orange-200 bg-orange-50 py-1 pl-3 pr-2 text-orange-600">
                                     “{urlSearch}”
+
                                     <button
                                         type="button"
                                         onClick={clearSearch}
                                         aria-label="Clear search"
-                                        className="rounded-full p-0.5 transition hover:bg-orange-600 hover:text-white"
+                                        className="p-1 hover:bg-orange-100"
                                     >
                                         <X size={14} />
                                     </button>
@@ -223,14 +253,15 @@ export default function ProductList() {
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() => setShowFilters(true)}
-                                className="rounded-md border border-gray-300 px-3 py-2 text-sm lg:hidden"
+                                className="border border-gray-300 bg-white px-3 py-2 text-sm hover:border-orange-500 lg:hidden"
                             >
                                 Filters{activeCount > 0 && ` (${activeCount})`}
                             </button>
+
                             <select
                                 value={sort}
                                 onChange={(e) => setParam("sort", e.target.value)}
-                                className="rounded-md border border-gray-300 px-3 py-2 text-sm"
+                                className="border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-orange-500"
                                 aria-label="Sort products"
                             >
                                 {SORT_OPTIONS.map((o) => (
@@ -264,7 +295,7 @@ export default function ProductList() {
                         </div>
                     ) : (
                         <div
-                            className={`grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4 ${isFetching ? "opacity-60" : ""
+                            className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 ${isFetching ? "opacity-60" : ""
                                 }`}
                         >
                             {products.map((product) => (
@@ -275,21 +306,23 @@ export default function ProductList() {
 
                     {/* Pagination */}
                     {pages > 1 && (
-                        <div className="mt-10 flex items-center justify-center gap-5">
+                        <div className="mt-10 flex items-center justify-center gap-3">
                             <button
                                 disabled={page === 1}
                                 onClick={() => setParam("page", String(page - 1))}
-                                className="rounded border px-4 py-2 disabled:opacity-40"
+                                className="border border-gray-300 bg-white px-4 py-2 text-sm hover:border-orange-500 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 Previous
                             </button>
-                            <span>
+
+                            <span className="text-sm text-gray-600">
                                 Page {data.page} of {pages}
                             </span>
+
                             <button
                                 disabled={page >= pages}
                                 onClick={() => setParam("page", String(page + 1))}
-                                className="rounded border px-4 py-2 disabled:opacity-40"
+                                className="border border-gray-300 bg-white px-4 py-2 text-sm hover:border-orange-500 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 Next
                             </button>

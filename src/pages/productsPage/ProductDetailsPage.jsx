@@ -145,14 +145,16 @@ export default function ProductDetailsPage() {
     if (isPending) {
         return (
             <div className="mx-auto max-w-6xl animate-pulse px-4 py-10">
-                <div className="mb-6 h-4 w-48 rounded bg-gray-100" />
-                <div className="grid gap-10 md:grid-cols-2">
-                    <div className="aspect-square rounded-xl bg-gray-100" />
+                <div className="mb-6 h-4 w-48 bg-gray-200" />
+
+                <div className="grid gap-8 md:grid-cols-2">
+                    <div className="aspect-[4/3] bg-gray-200" />
+
                     <div className="space-y-4">
-                        <div className="h-4 w-24 rounded bg-gray-100" />
-                        <div className="h-8 w-3/4 rounded bg-gray-100" />
-                        <div className="h-8 w-1/3 rounded bg-gray-100" />
-                        <div className="h-32 rounded bg-gray-100" />
+                        <div className="h-4 w-24 bg-gray-200" />
+                        <div className="h-8 w-3/4 bg-gray-200" />
+                        <div className="h-8 w-1/3 bg-gray-200" />
+                        <div className="h-32 bg-gray-200" />
                     </div>
                 </div>
             </div>
@@ -226,16 +228,21 @@ export default function ProductDetailsPage() {
             </nav>
 
             <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
+
                 {/* ---------- Gallery ---------- */}
                 <div>
-                    <div className="relative rounded-xl bg-gray-50 p-6">
-                        <img
-                            src={gallery[activeImg]}
-                            alt={product.name}
-                            className={`h-80 w-full object-contain sm:h-96 ${product.inStock ? "" : "opacity-50"}`}
-                        />
+                    <div className="relative overflow-hidden border border-gray-200 bg-white">
+                        <div className="aspect-[4/3] w-full">
+                            <img
+                                src={gallery[activeImg]}
+                                alt={product.name}
+                                className={`h-full w-full object-cover ${product.inStock ? "" : "opacity-50 grayscale"
+                                    }`}
+                            />
+                        </div>
+
                         {hasDiscount && (
-                            <span className="absolute left-4 top-4 rounded bg-orange-600 px-2.5 py-1 text-sm font-medium text-white">
+                            <span className="absolute left-3 top-3 bg-orange-600 px-2.5 py-1 text-sm font-semibold text-white">
                                 -{percentOff}%
                             </span>
                         )}
@@ -249,15 +256,22 @@ export default function ProductDetailsPage() {
                                     type="button"
                                     onClick={() => setActiveImg(i)}
                                     aria-label={`Image ${i + 1}`}
-                                    className={`h-20 w-20 shrink-0 rounded-lg border bg-gray-50 p-1 ${i === activeImg ? "border-orange-600" : "border-gray-200 hover:border-orange-300"
+                                    className={`h-20 w-20 shrink-0 overflow-hidden border bg-white ${i === activeImg
+                                        ? "border-orange-600"
+                                        : "border-gray-200 hover:border-orange-400"
                                         }`}
                                 >
-                                    <img src={src} alt="" className="h-full w-full object-contain" />
+                                    <img
+                                        src={src}
+                                        alt=""
+                                        className="h-full w-full object-cover"
+                                    />
                                 </button>
                             ))}
                         </div>
                     )}
                 </div>
+
 
                 {/* ---------- Info ---------- */}
                 <div>
@@ -283,7 +297,9 @@ export default function ProductDetailsPage() {
                     {/* Status chips */}
                     <div className="mb-5 flex flex-wrap gap-2 text-sm">
                         <span
-                            className={`rounded-full px-3 py-1 font-medium ${product.inStock ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
+                            className={`px-3 py-1 font-medium ${product.inStock
+                                ? "bg-green-50 text-green-700"
+                                : "bg-red-50 text-red-700"
                                 }`}
                         >
                             {product.inStock
@@ -292,28 +308,40 @@ export default function ProductDetailsPage() {
                                     : "In Stock"
                                 : "Out of Stock"}
                         </span>
+
                         {product.condition && (
-                            <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">{product.condition}</span>
+                            <span className="bg-gray-100 px-3 py-1 text-gray-700">
+                                {product.condition}
+                            </span>
                         )}
+
                         {hasWarranty && (
-                            <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                            <span className="bg-gray-100 px-3 py-1 text-gray-700">
                                 {product.warrantyType}
-                                {product.warrantyMonths ? ` · ${product.warrantyMonths} months warranty` : " warranty"}
+                                {product.warrantyMonths
+                                    ? ` · ${product.warrantyMonths} months warranty`
+                                    : " warranty"}
                             </span>
                         )}
                     </div>
 
                     {/* Key specs */}
                     {highlights.length > 0 && (
-                        <div className="mb-6 rounded-xl border border-gray-200">
-                            <h2 className="border-b border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-900">
+                        <div className="mb-6 border border-gray-200 bg-white">
+                            <h2 className="border-b border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-900">
                                 Key features
                             </h2>
+
                             <dl className="grid gap-x-6 sm:grid-cols-2">
                                 {highlights.map((h) => (
-                                    <div key={h.label} className="flex justify-between gap-3 border-b border-gray-100 px-4 py-2 text-sm last:border-b-0">
+                                    <div
+                                        key={h.label}
+                                        className="flex justify-between gap-3 border-b border-gray-100 px-4 py-3 text-sm"
+                                    >
                                         <dt className="text-gray-500">{h.label}</dt>
-                                        <dd className="text-right font-medium text-gray-800">{h.value}</dd>
+                                        <dd className="text-right font-medium text-gray-800">
+                                            {h.value}
+                                        </dd>
                                     </div>
                                 ))}
                             </dl>
@@ -323,24 +351,31 @@ export default function ProductDetailsPage() {
                     {/* Quantity + actions */}
                     {product.inStock && (
                         <div className="mb-4 flex items-center gap-3">
-                            <span className="text-sm text-gray-600">Quantity</span>
-                            <div className="flex items-center rounded-md border border-gray-300">
+                            <span className="text-sm font-medium text-gray-600">
+                                Quantity
+                            </span>
+
+                            <div className="flex items-center border border-gray-300 bg-white">
                                 <button
                                     type="button"
                                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                                     disabled={qty <= 1}
                                     aria-label="Decrease quantity"
-                                    className="h-9 w-9 text-lg disabled:opacity-40"
+                                    className="h-10 w-10 text-lg hover:bg-gray-100 disabled:opacity-40"
                                 >
                                     −
                                 </button>
-                                <span className="w-10 text-center text-sm" aria-live="polite">{qty}</span>
+
+                                <span className="w-10 text-center text-sm" aria-live="polite">
+                                    {qty}
+                                </span>
+
                                 <button
                                     type="button"
                                     onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
                                     disabled={qty >= maxQty}
                                     aria-label="Increase quantity"
-                                    className="h-9 w-9 text-lg disabled:opacity-40"
+                                    className="h-10 w-10 text-lg hover:bg-gray-100 disabled:opacity-40"
                                 >
                                     +
                                 </button>
@@ -353,7 +388,7 @@ export default function ProductDetailsPage() {
                             type="button"
                             onClick={handleAddToCart}
                             disabled={!product.inStock || addToCart.isPending}
-                            className="flex-1 rounded-md border border-orange-600 px-6 py-3 text-sm font-medium text-orange-600 hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
+                            className="flex-1 border border-orange-600 bg-white px-6 py-3 text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400"
                         >
                             {added ? "Added ✓" : addToCart.isPending ? "Adding..." : "Add to Cart"}
                         </button>
@@ -361,7 +396,7 @@ export default function ProductDetailsPage() {
                             type="button"
                             onClick={handleBuyNow}
                             disabled={!product.inStock || addToCart.isPending}
-                            className="flex-1 rounded-md bg-orange-600 px-6 py-3 text-sm font-medium text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
+                            className="flex-1 bg-orange-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                         >
                             Buy Now
                         </button>
@@ -370,7 +405,9 @@ export default function ProductDetailsPage() {
                             onClick={() => toggle(product)}
                             aria-pressed={liked}
                             aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
-                            className={`flex h-12 w-12 items-center justify-center rounded-md border ${liked ? "border-red-300 bg-red-50 text-red-500" : "border-gray-300 text-gray-500 hover:text-red-500"
+                            className={`flex h-12 w-12 items-center justify-center border transition-colors ${liked
+                                ? "border-red-300 bg-red-50 text-red-500"
+                                : "border-gray-300 bg-white text-gray-500 hover:text-red-500"
                                 }`}
                         >
                             <svg viewBox="0 0 24 24" className="h-5 w-5" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -421,13 +458,26 @@ export default function ProductDetailsPage() {
                 {tab === "specs" ? (
                     <div className="mt-6 space-y-6">
                         {specGroups.map((g) => (
-                            <div key={g.title} className="overflow-hidden rounded-xl border border-gray-200">
-                                <h3 className="bg-gray-50 px-4 py-2.5 text-sm font-semibold text-gray-900">{g.title}</h3>
+                            <div
+                                key={g.title}
+                                className="overflow-hidden border border-gray-200 bg-white"
+                            >
+                                <h3 className="border-b border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-900">
+                                    {g.title}
+                                </h3>
+
                                 <dl className="divide-y divide-gray-100">
                                     {g.rows.map(([label, value]) => (
-                                        <div key={label} className="grid grid-cols-5 gap-4 px-4 py-2.5 text-sm">
-                                            <dt className="col-span-2 text-gray-500">{label}</dt>
-                                            <dd className="col-span-3 text-gray-800">{value}</dd>
+                                        <div
+                                            key={label}
+                                            className="grid grid-cols-5 gap-4 px-4 py-3 text-sm"
+                                        >
+                                            <dt className="col-span-2 text-gray-500">
+                                                {label}
+                                            </dt>
+                                            <dd className="col-span-3 text-gray-800">
+                                                {value}
+                                            </dd>
                                         </div>
                                     ))}
                                 </dl>

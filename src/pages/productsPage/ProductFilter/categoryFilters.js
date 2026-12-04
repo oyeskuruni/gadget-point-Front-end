@@ -1,6 +1,13 @@
 // src/pages/productsPage/ProductFilter/categoryFilters.js
 // Prottek category er alada filter. `name` ta ProductForm er spec name er sathe mile thakte hobe.
-
+import {
+    Grid2X2,
+    Smartphone,
+    Tablet,
+    Laptop,
+    Headphones,
+    Watch,
+} from "lucide-react";
 const YES_NO = ["Yes", "No"];
 const RAM = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB", "16GB", "24GB", "32GB", "64GB"];
 const STORAGE = ["32GB", "64GB", "128GB", "256GB", "512GB", "1TB", "2TB"];
@@ -16,6 +23,16 @@ export const CATEGORY_TABS = [
   { id: "headphones", label: "Headphones" },
   { id: "smartwatch", label: "Smartwatch" },
 ];
+
+export const CATEGORY_ICONS = {
+    all: Grid2X2,
+    phone: Smartphone,
+    tablet: Tablet,
+    laptop: Laptop,
+    headphones: Headphones,
+    smartwatch: Watch,
+};
+
 
 export const CATEGORY_FILTERS = {
   all: [],
