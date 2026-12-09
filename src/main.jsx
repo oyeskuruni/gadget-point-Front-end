@@ -8,7 +8,8 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import AuthProvider from "./contexts/AuthContext/AuthProvider.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { router } from "./router/Router.jsx";
+
+import { router } from "./router/router.jsx";
 
 const queryClient = new QueryClient();
 
