@@ -5,15 +5,10 @@ import {
     Mail,
     MapPin,
     Phone,
-    Smartphone,
     Truck,
     ArrowUpRight,
 } from "lucide-react";
 
-const SITE_NAME = {
-    first: "Apple",
-    second: "Gadgets",
-};
 
 const CONTACT = {
     phone: {
@@ -29,6 +24,26 @@ const SOCIALS = [
     { name: "Instagram", href: "https://instagram.com/", Icon: FaInstagram },
     { name: "YouTube", href: "https://youtube.com/", Icon: FaYoutube },
 ];
+
+
+function Logo({ onClick }) {
+    return (
+
+        <Link
+            to="/"
+            onClick={onClick}
+            className="flex shrink-0 items-center"
+            aria-label="SiyamGrandTech home"
+        >
+            <img
+                src="https://i.ibb.co.com/DDnNnVJz/Siyam-Grand-Tech-orange-transparent-white-text.png"
+                alt="SiyamGrandTech"
+                className="h-10 w-auto max-w-[190px] object-contain"
+            />
+        </Link>
+
+    );
+}
 
 const SHOP_LINKS = [
     { label: "All Products", to: "/products" },
@@ -91,22 +106,7 @@ export default function Footer() {
 
                     {/* Brand Section */}
                     <div>
-                        <Link
-                            to="/"
-                            className="inline-flex items-center gap-3"
-                            aria-label={`${SITE_NAME.first}${SITE_NAME.second} home`}
-                        >
-                            <span className="flex h-11 w-11 items-center justify-center bg-orange-600 text-white">
-                                <Smartphone size={23} />
-                            </span>
-
-                            <span className="text-2xl font-extrabold tracking-tight text-white">
-                                {SITE_NAME.first}
-                                <span className="text-orange-500">
-                                    {SITE_NAME.second}
-                                </span>
-                            </span>
-                        </Link>
+                        <Logo />
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
                             Your trusted destination for smartphones,
@@ -249,7 +249,7 @@ export default function Footer() {
                         <p className="text-center text-xs leading-6 text-slate-500 sm:text-sm lg:text-left">
                             © {new Date().getFullYear()}{" "}
                             <span className="font-semibold text-white">
-                                {SITE_NAME.first}{SITE_NAME.second}
+                                SiyamGrandTech
                             </span>
                             . All rights reserved.
                         </p>

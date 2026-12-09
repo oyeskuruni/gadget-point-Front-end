@@ -78,15 +78,20 @@ function SocialIcon({ item }) {
 
 function Logo({ onClick }) {
     return (
-        <Link to="/" onClick={onClick} className="flex shrink-0 items-center gap-2" aria-label={`${SITE_NAME.first}${SITE_NAME.second} home`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white">
-                <Smartphone size={20} />
-            </span>
-            <span className="text-xl font-bold tracking-tight text-white">
-                {SITE_NAME.first}
-                <span className="text-orange-400">{SITE_NAME.second}</span>
-            </span>
+
+        <Link
+            to="/"
+            onClick={onClick}
+            className="flex shrink-0 items-center"
+            aria-label="SiyamGrandTech home"
+        >
+            <img
+                src="https://i.ibb.co.com/DDnNnVJz/Siyam-Grand-Tech-orange-transparent-white-text.png"
+                alt="SiyamGrandTech"
+                className="h-10 w-auto max-w-[190px] object-contain"
+            />
         </Link>
+
     );
 }
 
